@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grilled Aldiyea - Digital Performance Audit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0a0a0a;
+            --dark-1: #111111;
+            --dark-2: #181818;
+            --dark-3: #1f1f1f;
+            --gold: #c9a961;
+            --gold-light: #e2c97e;
+            --gold-dim: rgba(201,169,97,0.15);
+            --gold-border: rgba(201,169,97,0.3);
+            --text: #f5f5f0;
+            --text-muted: rgba(245,245,240,0.55);
+            --text-muted-light: rgba(245,245,240,0.3);
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #111111 50%, #0a0a0a 100%);
+            color: var(--text);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 400;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gold-dim);
+            padding: 25px 80px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: -0.5px;
+        }
+
+        .header-meta {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .hero {
+            padding: 200px 80px 100px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 96px;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        section {
+            padding: 120px 80px;
+            border-bottom: 1px solid var(--gold-dim);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 300;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 80px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(135deg, #181818 0%, #111111 50%, #0a0a0a 100%);
+            border: 1.5px solid var(--gold-border);
+            border-radius: 16px;
+            padding: 45px;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(201,169,97,0.1), 0 0 1px rgba(201,169,97,0.1);
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+        }
+
+        .kpi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(201,169,97,0.4), transparent);
+            z-index: 1;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+        }
+
+        .kpi-card:hover {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, #1f1f1f 0%, #181818 50%, #111111 100%);
+            box-shadow: 0 30px 80px rgba(201,169,97,0.15), inset 0 1px 0 rgba(201,169,97,0.2), 0 0 20px rgba(201,169,97,0.1);
+            transform: translateY(-16px);
+        }
+
+        .kpi-label {
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .kpi-value-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .kpi-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 68px;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 0.95;
+            margin-bottom: 12px;
+            letter-spacing: -2px;
+            display: block;
+        }
+
+        .kpi-description {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.6;
+            letter-spacing: 0.3px;
+            margin-top: auto;
+        }
+
+        .kpi-accent {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at bottom right, rgba(201,169,97,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .chart-section {
+            max-width: 1600px;
+            margin: 0 auto 80px;
+        }
+
+        .chart-container {
+            background: linear-gradient(135deg, #181818 0%, #111111 50%, #0a0a0a 100%);
+            border: 1.5px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 50px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(201,169,97,0.1);
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(201,169,97,0.3), transparent);
+        }
+
+        .chart-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 40px;
+            text-align: center;
+            letter-spacing: -0.5px;
+        }
+
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .status-item {
+            text-align: center;
+            padding: 30px 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px solid var(--gold-dim);
+            transition: all 0.3s;
+        }
+
+        .status-item:hover {
+            border-color: var(--gold-border);
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .status-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--gold);
+            background: linear-gradient(135deg, var(--gold-dim) 0%, rgba(201,169,97,0.05) 100%);
+            border: 2px solid var(--gold-border);
+            padding: 10px;
+        }
+
+        .status-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .metric-bars {
+            margin: 60px 0;
+        }
+
+        .bar-item {
+            margin-bottom: 40px;
+        }
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .bar-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .bar-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .bar-background {
+            height: 8px;
+            background: var(--gold-dim);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c9a961 0%, #e2c97e 100%);
+            border-radius: 10px;
+            transition: width 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto 80px;
+        }
+
+        .problem-card {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.08) 0%, rgba(239, 68, 68, 0.03) 100%);
+            border: 1.5px solid rgba(239, 68, 68, 0.3);
+            border-radius: 14px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(239,68,68,0.1);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.4), transparent);
+        }
+
+        .problem-card:hover {
+            border-color: rgba(239, 68, 68, 0.5);
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.12) 0%, rgba(239, 68, 68, 0.06) 100%);
+            box-shadow: 0 30px 80px rgba(239,68,68,0.15), inset 0 1px 0 rgba(239,68,68,0.2);
+            transform: translateY(-12px);
+        }
+
+        .problem-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #ef4444;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .problem-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto 80px;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.03) 100%);
+            border: 1.5px solid rgba(16, 185, 129, 0.3);
+            border-radius: 14px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(16,185,129,0.1);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.4), transparent);
+        }
+
+        .service-card:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(16, 185, 129, 0.06) 100%);
+            box-shadow: 0 30px 80px rgba(16,185,129,0.15), inset 0 1px 0 rgba(16,185,129,0.2);
+            transform: translateY(-12px);
+        }
+
+        .service-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .service-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1600px;
+            margin: 0 auto 80px;
+        }
+
+        .strategy-card {
+            background: linear-gradient(135deg, rgba(201,169,97,0.08) 0%, rgba(201,169,97,0.03) 100%);
+            border: 1.5px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 40px;
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(201,169,97,0.1);
+        }
+
+        .strategy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .strategy-card:hover {
+            border-color: var(--gold);
+            background: linear-gradient(135deg, rgba(201,169,97,0.12) 0%, rgba(201,169,97,0.06) 100%);
+            box-shadow: 0 30px 80px rgba(201,169,97,0.15), inset 0 1px 0 rgba(201,169,97,0.2);
+            transform: translateY(-12px);
+        }
+
+        .strategy-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .content-list {
+            list-style: none;
+            margin-bottom: 16px;
+        }
+
+        .content-list li {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text);
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .content-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+        }
+
+        .strategy-note {
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-muted-light);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .opportunity-box {
+            max-width: 1600px;
+            margin: 80px auto;
+            background: linear-gradient(135deg, rgba(201,169,97,0.12) 0%, rgba(201,169,97,0.06) 100%);
+            border: 2px solid var(--gold-border);
+            border-radius: 14px;
+            padding: 50px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 60px rgba(201,169,97,0.12), inset 0 1px 0 rgba(201,169,97,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .opportunity-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .opportunity-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-align: center;
+            letter-spacing: -1px;
+        }
+
+        .opportunity-box p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            font-weight: 400;
+            color: var(--text-muted);
+            line-height: 1.8;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 15px;
+        }
+
+        .cta-section {
+            max-width: 1600px;
+            margin: 100px auto;
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+            border-radius: 14px;
+            padding: 80px 60px;
+            text-align: center;
+            box-shadow: 0 30px 80px rgba(201,169,97,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: #0a0a0a;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .cta-section p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(10, 10, 10, 0.85);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 15px;
+        }
+
+        footer {
+            padding: 60px 80px;
+            text-align: center;
+            border-top: 1px solid var(--gold-dim);
+            background: rgba(10, 10, 10, 0.5);
+        }
+
+        footer p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Elite Consultant</div>
+        <div class="header-meta">Digital Performance Audit</div>
+    </header>
+
+    <section class="hero">
+        <h1>Grilled Aldiyea</h1>
+        <h2>Digital Marketing Audit 2026</h2>
+        <p>Strategic analysis of digital presence, platform performance, and growth opportunities. Comprehensive assessment identifying fragmentation risks and revenue optimization pathways.</p>
+    </section>
+
+    <section>
+        <div class="section-header">
+            <div class="section-number">01 Platform Overview</div>
+            <h2 class="section-title">Your Digital Assets</h2>
+            <p class="section-subtitle">Current digital asset distribution across all active and dormant channels</p>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">TikTok</div>
+                <div class="kpi-value-wrapper">
+                    <span class="kpi-value">5.5K</span>
+                    <p class="kpi-description">Active posting, inconsistent</p>
+                </div>
+                <div class="kpi-accent"></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Instagram</div>
+                <div class="kpi-value-wrapper">
+                    <span class="kpi-value">963</span>
+                    <p class="kpi-description">Dormant 3 weeks</p>
+                </div>
+                <div class="kpi-accent"></div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Google Rating</div>
+                <div class="kpi-value-wrapper">
+                    <span class="kpi-value">4.1★</span>
+                    <p class="kpi-description">Strong reputation</p>
+                </div>
+                <div class="kpi-accent"></div>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <div class="chart-container">
+                <div class="chart-title">Account Status & Distribution</div>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <div class="status-circle">5.5K</div>
+                        <div class="status-name">TikTok</div>
+                        <div class="status-badge badge-success">Active</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-circle">963</div>
+                        <div class="status-name">Instagram</div>
+                        <div class="status-badge badge-danger">Dormant</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-circle">674</div>
+                        <div class="status-name">Facebook</div>
+                        <div class="status-badge badge-danger">Split</div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-circle">8.3K</div>
+                        <div class="status-name">Snapchat</div>
+                        <div class="status-badge badge-success">Active</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Posting Activity Index</div>
+                <div class="metric-bars">
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span class="bar-name">TikTok</span>
+                            <span class="bar-value">95%</span>
+                        </div>
+                        <div class="bar-background">
+                            <div class="bar-fill" style="width: 95%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span class="bar-name">Snapchat</span>
+                            <span class="bar-value">85%</span>
+                        </div>
+                        <div class="bar-background">
+                            <div class="bar-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span class="bar-name">Instagram</span>
+                            <span class="bar-value">60%</span>
+                        </div>
+                        <div class="bar-background">
+                            <div class="bar-fill" style="width: 60%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span class="bar-name">Facebook</span>
+                            <span class="bar-value">15%</span>
+                        </div>
+                        <div class="bar-background">
+                            <div class="bar-fill" style="width: 15%"></div>
+                        </div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-label">
+                            <span class="bar-name">Website</span>
+                            <span class="bar-value">5%</span>
+                        </div>
+                        <div class="bar-background">
+                            <div class="bar-fill" style="width: 5%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header">
+            <div class="section-number">02 Critical Issues</div>
+            <h2 class="section-title">Revenue Impact Analysis</h2>
+            <p class="section-subtitle">Identified fragmentation & operational gaps costing business growth</p>
+        </div>
+
+        <div class="problem-grid">
+            <div class="problem-card">
+                <h4>29.6K Dormant Audience</h4>
+                <p>Instagram's primary account abandoned for 82 weeks. Followers migrated to competitors. Reactivation requires professional daily management to recover lost revenue stream.</p>
+            </div>
+            <div class="problem-card">
+                <h4>Account Fragmentation</h4>
+                <p>Three Instagram accounts, two Facebook pages, two Snapchat profiles. Customer confusion erodes brand authority. Consolidation essential for unified market presence.</p>
+            </div>
+            <div class="problem-card">
+                <h4>Posting Inconsistency</h4>
+                <p>Only 2 of 5 platforms active. Algorithm penalties for dormancy. Facebook and website receive zero coordinated attention. Daily posting infrastructure lacking.</p>
+            </div>
+            <div class="problem-card">
+                <h4>Profile Underutilization</h4>
+                <p>Google 4.1★ rating undermanaged. Strong asset generating zero strategic advantage. Professional GMB optimization drives 30-40% of local search conversions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header">
+            <div class="section-number">03 Growth Strategy</div>
+            <h2 class="section-title">Weekly Posting & Optimization Plan</h2>
+            <p class="section-subtitle">Coordinated content calendar with platform-specific optimization</p>
+        </div>
+
+        <div class="strategy-grid">
+            <div class="strategy-card">
+                <h4>Content Distribution</h4>
+                <ul class="content-list">
+                    <li>3 Reels per week (TikTok, Instagram, Facebook)</li>
+                    <li>5-10 Stories weekly (Instagram, Snapchat)</li>
+                    <li>3 Static posts weekly (Instagram, Facebook)</li>
+                </ul>
+                <p class="strategy-note">Consistent format across all platforms. High-quality food photography. Trending audio integration.</p>
+            </div>
+            <div class="strategy-card">
+                <h4>Google My Business</h4>
+                <ul class="content-list">
+                    <li>Daily business updates & posts</li>
+                    <li>Review monitoring & response</li>
+                    <li>Local search optimization</li>
+                    <li>4.1★ rating amplification strategy</li>
+                </ul>
+                <p class="strategy-note">Drives 30-40% of local search conversions. Critical for restaurant discovery.</p>
+            </div>
+            <div class="strategy-card">
+                <h4>Website Modernization</h4>
+                <ul class="content-list">
+                    <li>Mobile-first responsive redesign</li>
+                    <li>Online reservation system integration</li>
+                    <li>Menu digitization & updates</li>
+                    <li>Live social feed integration</li>
+                </ul>
+                <p class="strategy-note">Current website lacks functionality. Modernization unlocks booking & traffic conversion.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-header">
+            <div class="section-number">04 Solution</div>
+            <h2 class="section-title">Elite Consultant Services</h2>
+            <p class="section-subtitle">Coordinated daily management across unified platform strategy</p>
+        </div>
+
+        <div class="opportunity-box">
+            <h3>Optimization Opportunity</h3>
+            <p>Daily professional management of TikTok + Snapchat + Instagram produces coordinated reach with measurable customer acquisition cost reduction.</p>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card">
+                <h4>Daily Content Operation</h4>
+                <p>5 posts/week across all platforms. Reels, stories, and community engagement. Coordinated posting calendar. High-quality food photography. Trending format optimization.</p>
+            </div>
+            <div class="service-card">
+                <h4>Account Consolidation</h4>
+                <p>Unified Instagram strategy. Single official Facebook. Retired duplicate accounts. Clear brand hierarchy. Recovered audience across platforms.</p>
+            </div>
+            <div class="service-card">
+                <h4>Profile Optimization</h4>
+                <p>Google My Business 24/7 management. 4.1★ rating amplification. Review strategy implementation. Local search visibility enhancement.</p>
+            </div>
+            <div class="service-card">
+                <h4>Performance Tracking</h4>
+                <p>Weekly analytics reporting. Audience growth metrics. Engagement benchmarking. ROI documentation. Conversion pathway analysis.</p>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h3>Ready to Activate Your Audience?</h3>
+            <p>Your audience is built. Platform consolidation and reactivation unlocks competitive advantage. Your strong rating can drive local search dominance.</p>
+            <p>Contact Elite Consultant for a customized daily management plan that transforms followers into measurable customer acquisition.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Digital Performance Audit by Elite Consultant | Strategic Digital Marketing for Restaurants in Saudi Arabia | 2026</p>
+    </footer>
+</body>
+</html>
